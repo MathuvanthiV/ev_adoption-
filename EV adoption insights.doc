@@ -1,0 +1,178 @@
+# EV Adoption Behavior in India – Key Insights
+
+## 📌 Project Objective
+
+The objective of this project was to analyze factors influencing electric vehicle (EV) adoption using a structured dataset and to build a predictive model to identify potential adopters.
+
+---
+
+## 📊 Dataset Overview
+
+* Total observations: 100
+* Target variable: EV Adoption (0 = No, 1 = Yes)
+* Features:
+
+  * Age
+  * Income
+  * Education
+  * Gender
+  * Region
+  * EV Awareness
+  * Cost Concern
+
+---
+
+## 🧹 Data Preprocessing Insights
+
+### 1. Missing Values
+
+* Multiple columns contained missing values (Age, Income, Education, Region, etc.)
+* Missing values were handled by replacing them with **'unknown'**
+* This ensured no data loss and maintained dataset size
+
+### 2. Data Inconsistencies
+
+* Categorical values had inconsistent formatting (e.g., "Yes", "yes", "NO")
+* Standardized by converting all text to **lowercase**
+* This improved data quality and consistency
+
+### 3. Categorical Data Handling
+
+* Binary Encoding:
+
+  * EV Awareness → yes (1), no (0), unknown (-1)
+* Ordinal Encoding:
+
+  * Income, Age, Education, Cost Concern (based on natural order)
+* One-Hot Encoding:
+
+  * Gender and Region (non-ordinal categories)
+
+---
+
+## ⚖️ Class Distribution Insight
+
+* Non-adopters (0): ~60
+* Adopters (1): ~35
+
+👉 The dataset shows **slight class imbalance**, with more non-adopters than adopters.
+
+**Impact:**
+
+* Model tends to perform better on the majority class (non-adopters)
+
+---
+
+## 🤖 Model Performance (Logistic Regression)
+
+* Accuracy: **75%**
+* Confusion Matrix:
+
+```
+             Predicted
+            0      1
+Actual 0   11      3
+       1    2      4
+```
+
+---
+
+## 📈 Evaluation Insights
+
+### 1. Overall Performance
+
+* The model correctly predicted **75% of the cases**
+* Demonstrates reasonable predictive capability for a small dataset
+
+---
+
+### 2. Class-wise Performance
+
+#### Non-Adopters (Class 0)
+
+* High performance:
+
+  * True Negatives: 11
+* Model is strong in identifying people who will not adopt EVs
+
+#### Adopters (Class 1)
+
+* True Positives: 4
+* False Negatives: 2
+
+👉 The model misses some actual adopters
+
+---
+
+### 3. Recall (Key Metric)
+
+* Recall for adopters: **0.67**
+
+👉 Interpretation:
+
+* The model correctly identifies **67% of actual EV adopters**
+* Misses **33% (false negatives)**
+
+---
+
+## ⚠️ Error Analysis
+
+### False Positives (3)
+
+* Predicted adoption, but actually no adoption
+* Leads to inefficient targeting (minor issue)
+
+### False Negatives (2) ⭐
+
+* Predicted no adoption, but actually adoption
+* Represents **missed opportunities**
+
+👉 This is the most critical error in this context
+
+---
+
+## 📊 Feature Importance Insights
+
+* **EV Awareness** → Strong positive influence on adoption
+* **Income** → Higher income increases likelihood of adoption
+* **Cost Concern** → Negative influence (higher concern reduces adoption)
+
+👉 Some “unknown” categories showed influence, likely due to missing data patterns rather than real-world effects
+
+---
+
+## 🔍 Key Findings
+
+1. EV awareness is the strongest driver of adoption
+2. Income plays a significant role in adoption decisions
+3. Cost concerns negatively impact EV adoption
+4. The model performs better for non-adopters than adopters
+5. Some potential adopters are not captured due to false negatives
+
+---
+
+## ⚠️ Limitations
+
+* Small dataset size (n = 100)
+* Slight class imbalance
+* Use of simulated data
+* Presence of 'unknown' values may affect model interpretation
+
+---
+
+## 🚀 Recommendations
+
+1. Improve recall by:
+
+   * Using resampling techniques (SMOTE, oversampling)
+2. Collect more real-world data
+3. Try advanced models (Random Forest, XGBoost)
+4. Reduce missing data for better feature reliability
+
+---
+
+## 🧠 Conclusion
+
+The project demonstrates that awareness and economic factors significantly influence EV adoption. While the logistic regression model achieved moderate accuracy, improving recall is essential to better identify potential adopters and support targeted EV promotion strategies.
+
+---
